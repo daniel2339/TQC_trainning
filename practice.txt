@@ -1,0 +1,325 @@
+# 階層 (!)
+# 計算1!-2!+3!-4!+...-50!
+import math
+ans=0
+for i in range(1,51):
+    if i % 2 == 0:
+        ans -= math.factorial(i)
+    else:
+        ans += math.factorial(i)
+print(ans)
+
+
+
+
+# 計算100以內所有質數
+
+# 第一種寫法引用sympy函示庫的isprime語法
+# from sympy import isprime
+#
+# for i in range(1,101):
+#     if isprime(i):
+#         print(i)
+
+# 第二種寫法
+import math
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for a in range(2, int(math.sqrt(n)) + 1):
+        if n % a == 0:
+            return False
+    return True
+for i in range(2, 101):
+    if is_prime(i):
+        print(i)
+
+
+
+#找最小/大值
+data=[25,7,21,8,4,2,0,-1234,654,54]
+# ans = data[0]
+# for i in range(1,len(data)):
+#     if data[i] < ans:
+#         ans = data[i]
+# print(ans)
+print(max(data)) #Python內建函式
+
+
+
+# 二維陣列找最大最小值
+data2=[[1,2,3,4],[5,-6,7,8],[9,-10,11,12]]
+print(min(min(row) for row in data2))\
+
+
+
+# 陣列 ==>可被修改的列表
+
+data=[11,42,56,6135,54136,642,8876]
+
+result = data[2:7:2] #最後一個數字代表每隔幾格拿一個數字
+print(result)
+
+data.sort()
+print(data)
+
+data.sort(reverse=True)
+print(data)
+
+result2=11 in data
+print(result2)
+
+
+#元組Tuple ==>不可被修改的列表(他們的地址不可被修改)
+data=(23,654,1246,18,3,7,4324) #要用()代表元組
+
+
+#集合 ==> 無序 沒有重複值的列表
+data = {2354,545,12347,61,-1}
+
+# 交集 聯集 減法
+data2 ={2354,545,12347,88888}
+print(data.intersection(data2)) # 交集
+print(data.difference(data2))
+print(data.union(data2))
+print(data.symmetric_difference(data2))
+print(data.issubset(data2))
+print(data.issuperset(data2))
+
+
+#字典 dic ==> 鍵值對
+
+# stu_info = {'daniel':178,'alan':160,'oscar':181}
+# (stu_info['daniel'])= 100
+# print(stu_info)
+# stu_info['david']=190
+# print(stu_info)
+# stu_info.pop('alan')
+# print(stu_info)
+
+stu_info = {'daniel': {'height':178,'weight':80},
+            'alan':{'height':164,'weight':85},
+            'oscar':{'height':181,'weight':70}}
+print(stu_info['daniel']['height'])
+print(stu_info['alan']['height'])
+
+
+
+# 九九乘法表
+
+for x in range(1,10):
+    for y in range(1,10):
+        print(f"{x} * {y} = {x*y}",end="  ")
+    print()
+
+
+
+#阿姆斯壯數
+def check(n: int) -> bool:
+    if not 100 <= n <= 999:
+        return False
+    return sum(int(d) ** 3 for d in str(n)) == n
+
+print(check(153))   
+
+
+def intro(string):
+    print(string)
+
+data = {
+    "name":"Daniel",'age':23,'sexual':'male',
+    "自我介紹":intro}
+
+data['自我介紹']("大家好我有大鵰")
+# data['自我介紹'] ==>相當於call intro的function
+# 因為呼叫data['自我介紹']時 會print出 function的位置
+print(data['自我介紹'])
+# 印出 ==>
+# 大家好我有大鵰
+# <function intro at 0x0000022E67C0A8E0>
+
+
+
+# 字典模板 ==> 用class(類)
+
+# __init__ ==> 初始化函數
+
+class person:
+    def __init__(self,name,age,sex):
+        self.name=name
+        self.age = age
+        self.sex=sex
+
+    def intro(people):
+        print(f'大家好我叫{people.name}今年{people.age}歲')
+
+daniel = person('daniel',23,'male')
+print(daniel.intro())
+
+
+
+
+class Person:
+    def __init__(self, name, age, sex):
+        self.name = name
+        self.age = age
+        self.sex = sex
+
+daniel = Person("Daniel", 23, "male")
+
+print("daniel 的屬性表：", daniel.__dict__)
+print("daniel 的名字：", daniel.name)
+print("daniel 的年齡：", daniel.age)
+print("daniel 的性別：", daniel.sex)
+
+
+# 有繼承屬性
+
+class Animal:
+    def eat(self):
+        print("Animal is eating")
+
+class Dog(Animal): # Dog是繼承Animal,是Animal的子類
+    pass # 甚麼都不做,不能為空
+
+fish = Dog()
+fish.eat()
+
+
+
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
+#
+#     def sound(self):# ==>叫做"實例方法(instance method)" 一定要有一個對象才可以呼叫 也可使用"Animal.sound(a1)"呼叫
+#         pass
+#
+#
+#     @classmethod    # ==>裝飾器  叫做class的函數 可以不用通過對向來調用 可以直接使用
+#     def piss(cls):  # ==> 要用cls 因為它接收的是類別
+#         print('尿尿')
+#
+# # a1 = Animal("Julian")
+# # a2 = Animal("jaffe")
+# #
+# # print(id(a1.sound))
+# # print(id(a2.sound))
+# #
+# # print(a1.sound is a2.sound)
+#
+# Animal.piss()
+
+
+class Animal:
+    kind = "mammal"
+
+    @classmethod
+    def who_am_i(cls):
+        print("cls 是誰？", cls)
+        print("是不是 Animal 類別？", cls is Animal)
+        print("能不能拿到類別屬性 kind？", cls.kind)
+
+a1 = Animal()
+
+Animal.who_am_i()
+a1.who_am_i()
+
+
+
+import time
+
+def timer(func):
+    def inner(*args, **kwargs):
+        start = time.time()
+        func(*args, **kwargs)
+        print(time.time() - start)
+    return inner
+
+@timer
+def Test():
+    for i in range(100000):
+        print(123)
+
+Test()
+
+
+
+# 自定義module
+
+import testlib  # 自己寫的一個module
+# from  testlib import add
+
+testlib.add(2,5)
+
+
+
+
+
+# 讀寫文件
+
+# 1.打開文件
+# 讀(r)  寫(w)(會將文件裡的資料重置)  二進制讀(rb)  二進制寫(wb)(用來讀取圖片影片等等)  追加寫(a)
+# f = open('testlib.py','r',encoding='utf8') # 如果報錯gbk 大部分為編碼問題
+
+
+# a = open('test.txt','w',encoding='utf8') # 如果文件不存在，也可以新建一個文件
+# a = open('test.txt','a',encoding='utf8') # 改成'a'就不會將文件內的資料重置
+with open('./test.txt', 'w', encoding='utf8') as a: # 這樣就不需要寫close
+
+# 2.讀寫文件
+# print(f.read()) # 一次拿出來全部
+# print(f.readline()) # 只讀了第一行
+# print(f.readlines())# 變成練表行式
+
+
+    a.write('daniel 有大鵰\n')
+    a.write('牛逼\n')
+    a.writelines(['請大家多多支持', '製作影片不易']) # 把列表寫進去
+
+# 3.關閉文件 (一定要關閉文件才可以將資料寫進文件裡面)
+# f.close()
+
+
+
+# 爬蟲  (協議爬蟲)
+import requests
+
+header={
+    'referer':
+    'https://ssr1.scrape.center/',
+    'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
+}
+# response = requests.get('https://p1.meituan.net/movie/b607fba7513e7f15eab170aac1e1400d878112.jpg@464w_644h_1e_1c',headers=header)
+# print(response.status_code)
+response = requests.get("https://ssr1.scrape.center/", headers=header)
+print(response.text)
+# with open('./movie.jpg','wb') as f:
+#     f.write(response.content)
+
+
+
+# 爬蟲  (協議爬蟲)
+import requests
+from bs4 import BeautifulSoup #用來解析html的類
+
+header={
+    'referer':
+    'https://ssr1.scrape.center/',
+    'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
+}
+# response = requests.get('https://p1.meituan.net/movie/b607fba7513e7f15eab170aac1e1400d878112.jpg@464w_644h_1e_1c',headers=header)
+# print(response.status_code)
+response = requests.get("https://ssr1.scrape.center/", headers=header)
+# print(response.text)
+# with open('./movie.jpg','wb') as f:
+#     f.write(response.content)
+
+Soup = BeautifulSoup(response.text, 'html.parser')
+result = Soup.find_all(name='div', class_='p-h el-col el-col-24 el-col-xs-9 el-col-sm-13 el-col-md-16')
+print(result[0].h2.string)
+btn_list = result[0].find_all(name='button',class_='el-button category el-button--primary el-button--mini')
+for btn in btn_list:
+    print(btn.span.string)
