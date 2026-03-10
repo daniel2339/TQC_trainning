@@ -1,12 +1,6 @@
-f_name = input()
-a=input()
-b=input()
+a = int(input())
 
-with open(f_name,'r+') as f:
-    data=f.read()
-    print('=== Before the deletion')
-    print(data)
-
-    data =data.replace(a,b)
-    print('=== After deletion')
-    print(data)
+for i in range(1,a+1):
+    for j in range(1,a+1):
+        print(f"{j} * {i} = {j*i}",end=" ")
+    print()
